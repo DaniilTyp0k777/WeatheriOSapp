@@ -26,6 +26,12 @@ docs/design-system.md       # Дизайн-система
 .github/workflows/build.yml # CI: тесты, сборка без подписи, .ipa, релиз по тегу
 ```
 
+## Включение CI (один раз)
+
+Файл workflow лежит в `ci/build.yml`. Чтобы GitHub Actions его запускал, он должен быть в `.github/workflows/`.
+Скопируйте его один раз через веб-интерфейс GitHub: **Add file → Create new file**, имя `.github/workflows/build.yml`, вставьте содержимое `ci/build.yml`, **Commit**.
+(Инструменты автоматизации, которые пушат код в этот репозиторий, не имеют права `workflow`, поэтому этот шаг ручной.)
+
 ## Сборка
 
 CI (GitHub Actions, `macos-26`, Xcode 26 / iOS 26 SDK):
