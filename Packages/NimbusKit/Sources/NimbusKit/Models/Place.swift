@@ -70,7 +70,11 @@ public struct Place: Identifiable, Codable, Hashable, Sendable {
             parts = parts[0].components(separatedBy: ",")
         }
         if parts.count == 2 {
-            let cleaned = parts.map { $0.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: CharacterSet(charactersIn: ",")) }
+            // Trim separator commas first ("46.48," → "46.48"), then treat decimal commas as dots.
+            let cleaned = parts.map {
+                $0.trimmingCharacters(in: CharacterSet(charactersIn: ","))
+                    .replacingOccurrences(of: ",", with: ".")
+            }
             if let lat = Double(cleaned[0]), let lon = Double(cleaned[1]), isValid(latitude: lat, longitude: lon) {
                 return (lat, lon)
             }

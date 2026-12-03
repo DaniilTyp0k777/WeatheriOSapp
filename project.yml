@@ -23,6 +23,7 @@ targets:
   Nimbus:
     type: application
     platform: iOS
+    scheme: {}
     sources:
       - path: Nimbus
     dependencies:
